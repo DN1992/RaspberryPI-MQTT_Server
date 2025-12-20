@@ -1,0 +1,10 @@
+services:
+  mqtt:
+    image: eclipse-mosquitto:2
+    container_name: mqtt-broker
+    network_mode: "host" # directly use host network
+    volumes:
+      - ./config:/mosquitto/config  # optional: custom config
+      - ./data:/mosquitto/data      # optional: persistent storage
+      - ./log:/mosquitto/log        # optional: logs
+    restart: unless-stopped
